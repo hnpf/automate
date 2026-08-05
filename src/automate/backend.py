@@ -52,12 +52,22 @@ class Backend:
                 }, f)
         except: pass
 
+    def play_sound(self, path="audio/bell.oga"):
+        full_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), path)
+        if not os.path.exists(full_path):
+            return
+        for player in ("pw-play", "paplay", "aplay"):
+            try:
+                subprocess.Popen([player, full_path], stderr=subprocess.DEVNULL)
+                return
+            except FileNotFoundError:
+                continue
+
     def toggle(self):
-        with self.lock:
-            self.running = not self.running
-            if self.sound_enabled:
-                # Play a system beep on start/stop
-                subprocess.Popen(["aplay", "-q", "/usr/share/sounds/alsa/Front_Center.wav"], stderr=subprocess.DEVNULL)
-            return self.running
+            with self.lock:
+                self.running = not self.running
+                if self.sound_enabled:
+                    self.play_sound()
+                return self.running
 
 backend = Backend()

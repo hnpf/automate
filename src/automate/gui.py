@@ -107,8 +107,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.rand_switch.connect("notify::active", self.sync)
         adv_group.add(self.rand_switch)
 
-        self.sound_switch = Adw.SwitchRow(title="Audio Cues")
-        self.sound_switch.set_subtitle("Tick sound on start/stop")
+        self.sound_switch = Adw.SwitchRow(title="Toggle Audio")
+        self.sound_switch.set_subtitle("tick sound on start/stop; only works on toggle mode")
         self.sound_switch.set_active(backend.sound_enabled)
         self.sound_switch.connect("notify::active", self.sync)
         adv_group.add(self.sound_switch)
